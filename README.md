@@ -2,7 +2,7 @@
 
 Enterprise Java Spring boot backend including work from Lab Experiments 3-9
 
-## What This Project Covers
+What This Project Covers
 
 - **CRUD & Persistence:** Full create, read, update, and delete operations backed by MySQL via Spring Data JPA
 - **Queries & Filtering:** Search by exact name, partial name, or email, plus pagination and alphabetical sorting
@@ -10,41 +10,13 @@ Enterprise Java Spring boot backend including work from Lab Experiments 3-9
 - **Validation & Errors:** Field checks (`@NotBlank`, `@Email`) with centralized `400 Bad Request` responses
 - **Security & Testing:** HTTP Basic authentication on protected routes alongside JUnit and `MockMvc` tests
 
-## Stack
+Stack
 
-- **Java 17+** & **Spring Boot** (Spring Web, Data JPA, Validation, Security)
-- **MySQL** for relational storage
-- **JUnit & MockMvc** for test coverage
-- **Maven** for dependency management
+- Java 17+ & Spring Boot (Spring Web, Data JPA, Validation, Security)
+- MySQL for relational storage
+- JUnit & MockMvc for test coverage
+- Maven for dependency management
 
-## System Flow
-
-```mermaid
-flowchart LR
-    A[HTTP Client] --> B[Spring Security]
-    B --> C[HelloController]
-    C --> D[JPA Repositories]
-    D --> E[(MySQL)]
-    C -. invalid input .-> F[GlobalExceptionHandler]
-```
-
-### Tables
-
-```mermaid
-erDiagram
-    STUDENTS ||--o{ COURSE : has
-    STUDENTS {
-        int id PK
-        string name
-        string email
-    }
-    COURSE {
-        int id PK
-        string course_name
-        int credits
-        int student_id FK
-    }
-```
 
 ## Folder Layout
 
@@ -102,16 +74,4 @@ erDiagram
 | `GET` | `/courses` | List all courses |
 | `POST` | `/students/{studentId}/courses` | Add a course under a student |
 
-## Quick Examples
 
-```bash
-curl -i http://localhost:8081/hello
-
-curl -i -u admin:admin123 -X POST http://localhost:8081/students \
-  -H "Content-Type: application/json" \
-  -d "{\"name\":\"Rahul\",\"email\":\"rahul@example.com\"}"
-
-curl -i -u admin:admin123 -X POST http://localhost:8081/students/1/courses \
-  -H "Content-Type: application/json" \
-  -d "{\"courseName\":\"Enterprise Java\",\"credits\":4}"
-```
