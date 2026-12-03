@@ -1,6 +1,6 @@
 # Student & Course Management API
 
-A **Spring Boot** backend project built across **Labs 3–9** to manage student records and course enrollments with **MySQL**, request validation, automated tests, and **Spring Security** basic auth.
+Enterprise Java Spring boot backend including work from Lab Experiments 3-9
 
 ## What This Project Covers
 
