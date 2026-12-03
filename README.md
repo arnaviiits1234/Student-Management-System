@@ -1,43 +1,38 @@
-# Student Management System
+# Student & Course Management API
 
-EJ Lab work including Lab experiments 3-9
+A **Spring Boot** backend project built across **Labs 3–9** to manage student records and course enrollments with **MySQL**, request validation, automated tests, and **Spring Security** basic auth.
 
-## Features
+## What This Project Covers
 
-- Create, read, update, and delete (CRUD) students
-- Enroll students in courses (One-to-Many relationship)
-- Search students by name, partial name, or email
-- Pagination and alphabetical sorting
-- Input validation with clean error messages
-- HTTP Basic authentication with Spring Security
-- Automated tests using JUnit and MockMvc
+- **CRUD & Persistence:** Full create, read, update, and delete operations backed by MySQL via Spring Data JPA
+- **Queries & Filtering:** Search by exact name, partial name, or email, plus pagination and alphabetical sorting
+- **Relationships:** One-to-many mapping linking a student to multiple courses
+- **Validation & Errors:** Field checks (`@NotBlank`, `@Email`) with centralized `400 Bad Request` responses
+- **Security & Testing:** HTTP Basic authentication on protected routes alongside JUnit and `MockMvc` tests
 
-## Tech Stack
+## Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Language** | Java 17+ |
-| **Framework** | Spring Boot (Web MVC, Data JPA, Security, Validation) |
-| **Database** | MySQL 8 |
-| **Testing** | JUnit, MockMvc |
-| **Build Tool** | Maven |
+- **Java 17+** & **Spring Boot** (Spring Web, Data JPA, Validation, Security)
+- **MySQL** for relational storage
+- **JUnit & MockMvc** for test coverage
+- **Maven** for dependency management
 
-## How It Works
+## System Flow
 
 ```mermaid
 flowchart LR
-    Client[Client: Browser / cURL] --> Security[Spring Security<br/>HTTP Basic]
-    Security --> Controller[HelloController<br/>REST Endpoints]
-    Controller --> Repo[Spring Data JPA<br/>Repositories]
-    Repo --> DB[(MySQL Database)]
-    Controller -. validation errors .-> Handler[GlobalExceptionHandler]
+    A[HTTP Client] --> B[Spring Security]
+    B --> C[HelloController]
+    C --> D[JPA Repositories]
+    D --> E[(MySQL)]
+    C -. invalid input .-> F[GlobalExceptionHandler]
 ```
 
-### Database Relationship
+### Tables
 
 ```mermaid
 erDiagram
-    STUDENTS ||--o{ COURSE : enrolls
+    STUDENTS ||--o{ COURSE : has
     STUDENTS {
         int id PK
         string name
@@ -51,7 +46,7 @@ erDiagram
     }
 ```
 
-## Project Structure
+## Folder Layout
 
 ```text
 .
@@ -75,52 +70,47 @@ erDiagram
         └── resources/application.properties
 ```
 
-## Quick Setup
+## Local Setup
 
-1. **Create the MySQL database:**
+1. Create the database in MySQL:
    ```sql
    CREATE DATABASE studentdb;
    ```
-2. **Add your database password:**  
-   Copy `application-local.properties.example` to `src/main/resources/application-local.properties` and set your MySQL root password:
+2. Copy `application-local.properties.example` to `src/main/resources/application-local.properties` and set your password:
    ```properties
    spring.datasource.password=YOUR_MYSQL_PASSWORD
    ```
-3. **Run the app:**  
-   Open the project in IntelliJ IDEA and run `StudentManagementApplication.java` (starts at `http://localhost:8081`).
+3. Start `StudentManagementApplication.java` (runs on `http://localhost:8081`).
 
-## API Endpoints
+## Endpoints
 
-All endpoints except `GET /hello` require HTTP Basic authentication (`admin` / `admin123`).
+`GET /hello` is open; all other routes use HTTP Basic auth (`admin` / `admin123`).
 
-| Method | Endpoint | Description |
+| Method | Path | Purpose |
 | :--- | :--- | :--- |
-| `GET` | `/hello` | Public welcome endpoint (no auth required) |
-| `GET` | `/students` | Get all students |
-| `GET` | `/students/{id}` | Get a student and their courses |
-| `POST` | `/students` | Create a new student |
-| `PUT` | `/students/{id}` | Update a student |
-| `DELETE` | `/students/{id}` | Delete a student |
-| `GET` | `/students/page?page=0&size=2` | Get paginated students |
-| `GET` | `/students/sort/name` | Get students sorted by name |
-| `GET` | `/students/search/name/{name}` | Search by exact name |
-| `GET` | `/students/search/name/contains/{keyword}` | Search by partial name |
-| `GET` | `/students/search/email/{email}` | Search by email |
-| `GET` | `/courses` | Get all courses |
-| `POST` | `/students/{studentId}/courses` | Assign a course to a student |
+| `GET` | `/hello` | Open test endpoint |
+| `GET` | `/students` | List all students |
+| `GET` | `/students/{id}` | Fetch one student and enrolled courses |
+| `POST` | `/students` | Add a student |
+| `PUT` | `/students/{id}` | Update a student's name and email |
+| `DELETE` | `/students/{id}` | Remove a student |
+| `GET` | `/students/page?page=0&size=2` | Paginated student list |
+| `GET` | `/students/sort/name` | Students sorted by name |
+| `GET` | `/students/search/name/{name}` | Exact name lookup |
+| `GET` | `/students/search/name/contains/{keyword}` | Partial name search |
+| `GET` | `/students/search/email/{email}` | Email lookup |
+| `GET` | `/courses` | List all courses |
+| `POST` | `/students/{studentId}/courses` | Add a course under a student |
 
-### Sample cURL Commands
+## Quick Examples
 
 ```bash
-# Public endpoint
 curl -i http://localhost:8081/hello
 
-# Create a student
 curl -i -u admin:admin123 -X POST http://localhost:8081/students \
   -H "Content-Type: application/json" \
   -d "{\"name\":\"Rahul\",\"email\":\"rahul@example.com\"}"
 
-# Add a course to Student 1
 curl -i -u admin:admin123 -X POST http://localhost:8081/students/1/courses \
   -H "Content-Type: application/json" \
   -d "{\"courseName\":\"Enterprise Java\",\"credits\":4}"
