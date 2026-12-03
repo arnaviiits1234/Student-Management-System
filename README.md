@@ -1,6 +1,6 @@
-# Student Management System (Spring Boot REST API)
+# Student Management System
 
-A beginner-friendly **Spring Boot** REST API built across **Lab Experiments 3 to 9** for managing students and their enrolled courses using MySQL, Spring Data JPA, validation, automated tests, and Spring Security.
+Enterprise Java work for a Student Management System
 
 ## Repository Structure
 
